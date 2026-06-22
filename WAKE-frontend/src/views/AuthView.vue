@@ -3,7 +3,7 @@
     <div class="auth-card">
       <section class="auth-side">
         <div>
-          <div class="logo">WAKE</div>
+          <div class="logo">威客</div>
           <h1>威客任务平台</h1>
           <p>连接雇主与威客，覆盖任务发布、承接、评价、支付与平台管理的完整流程。</p>
         </div>

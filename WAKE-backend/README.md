@@ -1,8 +1,8 @@
-# WAKE Backend
+# 威客任务平台后端
 
-Spring Boot backend for the WAKE freelancer task platform.
+基于 Spring Boot 3 的威客任务平台后端服务，提供用户认证、任务发布与承接、交付确认、评价、支付和后台管理能力。
 
-## Stack
+## 技术栈
 
 - Spring Boot 3
 - Sa-Token
@@ -10,15 +10,15 @@ Spring Boot backend for the WAKE freelancer task platform.
 - PostgreSQL
 - Caffeine
 - Lombok
-- Alipay sandbox SDK
+- 支付宝沙箱 SDK
 
-## Run
+## 本地运行
 
-This open-source snapshot does not ship real deployment credentials, callback domains, or demo business data.
+开源仓库不包含真实部署凭证、回调域名和演示业务数据，请先补齐本地配置。
 
-1. Create PostgreSQL database `wake_platform`.
-2. Execute `src/main/resources/db/schema.sql`.
-3. Edit the placeholder values in `src/main/resources/application-dev.yml` before local startup. Example:
+1. 创建 PostgreSQL 数据库 `wake_platform`。
+2. 执行 `src/main/resources/db/schema.sql` 初始化表结构。
+3. 启动前修改 `src/main/resources/application-dev.yml` 中的占位配置，例如：
 
 ```yaml
 spring:
@@ -48,9 +48,9 @@ wake:
     return-url: http://127.0.0.1:3000/payments/result
 ```
 
-`wake.alipay.private-key` 填应用私钥，`wake.alipay.alipay-public-key` 必须填支付宝公钥，不能填由应用私钥对应导出的应用公钥，否则支付查询和回调验签都会失败。
+`wake.alipay.private-key` 填应用私钥，`wake.alipay.alipay-public-key` 必须填写支付宝公钥，不能填写由应用私钥导出的应用公钥，否则支付查询和回调验签会失败。
 
-4. Start the service:
+4. 启动服务：
 
 ```bash
 mvn spring-boot:run
@@ -58,37 +58,37 @@ mvn spring-boot:run
 
 Swagger UI 地址：`http://127.0.0.1:8080/swagger-ui.html`
 
-## OpenAPI
+## OpenAPI 文档
 
-仓库内保留了一份生成后的 OpenAPI 文档：[OpenAPI.json](/Users/ximing/code/Practicum-2026Summer/WAKE-Platform/WAKE-backend/docs/OpenAPI.json)。
+仓库内保留了一份生成后的 OpenAPI 文档：[OpenAPI.json](/Users/ximing/code/Practicum-2026Summer/WAKE-Platform-opensource/WAKE-backend/docs/OpenAPI.json)。
 
-Regenerate it after any API signature or route change:
+接口签名或路由变更后，执行以下脚本重新生成：
 
 ```bash
 ./scripts/update-openapi.sh
 ```
 
-## Testing
+## 测试说明
 
-Quick checks stay on `mvn test` and do not write retained business fixtures into `wake_platform`.
+`mvn test` 用于快速校验，不会向 `wake_platform` 保留业务测试数据。
 
-Full integration testing writes and keeps fake data in the current `wake_platform` database:
+完整集成测试会向当前 `wake_platform` 数据库写入并保留模拟数据：
 
 ```bash
 ./scripts/run-full-tests.sh
 ```
 
-This command runs the `full-test` profile, executes HTTP and service integration tests against the current PostgreSQL database, stubs SMTP and Alipay calls, and leaves `testkeep_` / `TEST_KEEP_` data in place for later manual inspection.
+该命令会启用 `full-test` profile，执行 HTTP 与服务层集成测试，模拟 SMTP 和支付宝调用，并保留 `testkeep_` / `TEST_KEEP_` 前缀的数据，便于后续人工检查。
 
-Demo seed SQL with prebuilt accounts and business fixtures has been removed from the open-source tree. Recreate local fixtures through tests or your own scripts.
+开源仓库已移除预置账号和业务样例 SQL。如需本地演示数据，请通过测试或自定义脚本自行构造。
 
-## Main API Groups
+## 主要接口分组
 
-- `/api/auth`: register, login, logout, profile, password reset
-- `/api/tasks`: task publish, query, accept, deliver, confirm, close
-- `/api/assignments`: assignment reports
-- `/api/reviews`: task reviews
-- `/api/payments`: Alipay sandbox payment, notification, query, refund
-- `/api/admin`: user, task, review, payment and platform stats management
+- `/api/auth`：注册、登录、登出、个人资料、密码重置
+- `/api/tasks`：任务发布、查询、承接、交付、确认、关闭
+- `/api/assignments`：承接记录查询
+- `/api/reviews`：任务评价
+- `/api/payments`：支付宝沙箱支付、回调、查询、退款
+- `/api/admin`：用户、任务、评价、支付与平台统计管理
 
-Alipay sandbox configuration follows the official sandbox guide: https://opendocs.alipay.com/open/00dn7o?pathHash=c1e36251
+支付宝沙箱配置可参考官方文档：<https://opendocs.alipay.com/open/00dn7o?pathHash=c1e36251>

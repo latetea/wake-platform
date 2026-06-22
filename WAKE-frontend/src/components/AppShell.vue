@@ -3,7 +3,7 @@
     <el-container>
       <el-aside width="248px" class="side">
         <div class="brand">
-          <div class="badge">WAKE</div>
+          <div class="badge">威客</div>
           <div>
             <div class="name">威客任务平台</div>
             <div class="sub">{{ roleLabel }}</div>
