@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: wake-backend
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/wake_platform
+    username: change_me
+    password: change_me
+    driver-class-name: org.postgresql.Driver
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: change_me@example.com
+    password: change_me
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+mybatis-flex:
+  configuration:
+    map-underscore-to-camel-case: true
+
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+
+wake:
+  admin:
+    init-enabled: false
+    username: admin
+    password: change_me
+    email: admin@example.com
+  mail:
+    from: no-reply@example.com
+    verification-code-ttl-minutes: 10
+  alipay:
+    app-id:
+    gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+    private-key:
+    alipay-public-key:
+    notify-url: http://127.0.0.1:8080/api/payments/alipay/notify
+    return-url: http://127.0.0.1:3000/payments/result
+    sign-type: RSA2
+    charset: UTF-8
+    format: json
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

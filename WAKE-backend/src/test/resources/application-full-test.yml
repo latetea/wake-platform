@@ -1,0 +1,12 @@
+spring:
+  main:
+    banner-mode: off
+
+wake:
+  admin:
+    init-enabled: false
+
+logging:
+  level:
+    root: warn
+    com.wake.platform: info

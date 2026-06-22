@@ -1,0 +1,146 @@
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-soft: #eef4ff;
+  --line: #d8e1ef;
+  --text: #142033;
+  --muted: #6b7688;
+  --primary: #091426;
+  --secondary: #006a61;
+  --success: #12a150;
+  --warning: #c77b00;
+  --danger: #c0392b;
+  --radius: 16px;
+  --shadow: 0 16px 40px rgba(9, 20, 38, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(0, 106, 97, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(9, 20, 38, 0.08), transparent 28%),
+    var(--bg);
+}
+
+.content-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title h2,
+.section-title h3,
+.section-title h4 {
+  margin: 0;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  padding: 20px;
+}
+
+.metric-card .label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.metric-card .value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar > * {
+  min-width: 180px;
+}
+
+.empty-tip {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.el-card {
+  border-radius: var(--radius);
+}
+
+.el-button--primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.el-button--success {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.el-menu {
+  border-right: none;
+}
+
+.dialog-form .el-input,
+.dialog-form .el-select,
+.dialog-form .el-date-editor {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 26px;
+  }
+}

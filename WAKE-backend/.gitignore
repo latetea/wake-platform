@@ -1,0 +1,44 @@
+# Maven / Java build output
+target/
+out/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# Test and coverage artifacts
+.coverage
+coverage/
+surefire-reports/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
